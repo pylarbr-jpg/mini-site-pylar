@@ -2,234 +2,1229 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101c2c">
-  <meta name="description" content="PYLAR — Soluções digitais para conectar empresas e clientes.">
-  <title>PYLAR | Simplificando negócios</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080f1b">
+<meta name="description" content="PYLAR — Tecnologia NFC e soluções digitais para empresas. Simplificando negócios.">
+<title>PYLAR — Tecnologia que aproxima.</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #101c2c;
-      color: #f5f7fa;
-      min-height: 100vh;
-      padding: 30px 20px;
-    }
+<style>
+:root {
+  --bg:#080f1b;
+  --bg2:#0c1726;
+  --panel:#101f31;
+  --blue:#76b9f5;
+  --blue-light:#c1e2ff;
+  --white:#f4f8fc;
+  --muted:#91a4ba;
+  --border:rgba(167,201,234,.13);
+  --max:1160px;
+}
 
-    .container {
-      width: 100%;
-      max-width: 480px;
-      margin: auto;
-    }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(var(--max),calc(100% - 44px));margin:auto}
+.blue{color:var(--blue)}
+.muted{color:var(--muted)}
 
-    header {
-      text-align: center;
-      padding: 38px 0 30px;
-    }
+/* FUNDO */
 
-    .logo {
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 18px;
-      border: 1px solid rgba(123, 174, 224, .4);
-      border-radius: 23px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 46px;
-      font-weight: 750;
-      color: #8bb9e8;
-      background: linear-gradient(145deg, #1b3049, #142337);
-      box-shadow: 0 10px 35px rgba(0,0,0,.2);
-    }
+.background-glow{
+  position:fixed;
+  width:500px;
+  height:500px;
+  border-radius:50%;
+  background:#1c65a6;
+  filter:blur(180px);
+  opacity:.10;
+  pointer-events:none;
+  z-index:-1;
+  top:5%;
+  left:55%;
+}
 
-    .brand {
-      font-size: 31px;
-      letter-spacing: 7px;
-      font-weight: 700;
-      margin-left: 7px;
-    }
+.grid-bg{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.12;
+  background-image:
+    linear-gradient(rgba(153,194,232,.12) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(153,194,232,.12) 1px,transparent 1px);
+  background-size:55px 55px;
+  mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
 
-    .tagline {
-      color: #9eafc1;
-      font-size: 13px;
-      letter-spacing: 2px;
-      margin-top: 9px;
-    }
+/* CABEÇALHO */
 
-    .intro {
-      text-align: center;
-      padding: 25px 5px 30px;
-    }
+.header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(8,15,27,.86);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
 
-    .intro h1 {
-      font-size: 25px;
-      line-height: 1.3;
-      font-weight: 650;
-      margin-bottom: 12px;
-    }
+.nav{
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
 
-    .intro p {
-      color: #aab8c8;
-      font-size: 14px;
-      line-height: 1.7;
-    }
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
 
-    .section-label {
-      color: #82acd6;
-      font-size: 11px;
-      letter-spacing: 2.5px;
-      font-weight: 700;
-      margin: 10px 0 15px;
-    }
+.logo-symbol{
+  width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  color:#b8ddff;
+  font:800 27px Manrope,sans-serif;
+  background:linear-gradient(145deg,#294b70,#14263c);
+  border:1px solid rgba(151,200,245,.32);
+  box-shadow:0 0 25px rgba(78,150,214,.13);
+}
 
-    .services {
-      display: grid;
-      gap: 12px;
-    }
+.logo-name{
+  font:800 20px Manrope,sans-serif;
+  letter-spacing:4px;
+}
 
-    .service {
-      padding: 19px;
-      border: 1px solid rgba(150,180,210,.15);
-      border-radius: 15px;
-      background: linear-gradient(120deg, #1b2b40, #17263a);
-    }
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:30px;
+  font-size:12px;
+  color:#a9b8c9;
+}
 
-    .service h2 {
-      font-size: 15px;
-      margin-bottom: 6px;
-      font-weight: 650;
-    }
+.nav-links a:hover{color:white}
 
-    .service p {
-      font-size: 12px;
-      line-height: 1.6;
-      color: #aab8c8;
-    }
+.nav-cta{
+  border:1px solid rgba(118,185,245,.4);
+  padding:11px 16px;
+  border-radius:9px;
+  font-size:12px;
+  color:var(--blue-light);
+  transition:.25s;
+}
 
-    .links {
-      display: grid;
-      gap: 12px;
-      margin-top: 30px;
-    }
+.nav-cta:hover{
+  background:rgba(118,185,245,.12);
+}
 
-    .button {
-      min-height: 54px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      border-radius: 13px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 650;
-      transition: .2s ease;
-    }
+/* BOTÕES */
 
-    .primary {
-      background: #83b4e6;
-      color: #102036;
-    }
+.btn{
+  min-height:53px;
+  padding:0 22px;
+  border-radius:10px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  font-size:13px;
+  font-weight:700;
+  transition:transform .25s,background .25s,box-shadow .25s;
+}
 
-    .secondary {
-      border: 1px solid rgba(151,184,218,.35);
-      background: #1b2b40;
-      color: #f5f7fa;
-    }
+.btn:hover{transform:translateY(-3px)}
 
-    .button:active {
-      transform: scale(.98);
-    }
+.btn-main{
+  background:linear-gradient(115deg,#c0e2ff,#71b7f3);
+  color:#071525;
+  box-shadow:0 10px 35px rgba(85,161,225,.17);
+}
 
-    footer {
-      text-align: center;
-      margin-top: 45px;
-      padding-bottom: 15px;
-      color: #71849a;
-      font-size: 11px;
-      letter-spacing: 1px;
-    }
+.btn-main:hover{
+  box-shadow:0 12px 40px rgba(85,161,225,.3);
+}
 
-    footer strong {
-      color: #a9c9e9;
-    }
-  </style>
+.btn-secondary{
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.025);
+  color:var(--white);
+}
+
+/* HERO */
+
+.hero{
+  position:relative;
+  min-height:640px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  padding:95px 0 80px;
+}
+
+.hero-content{
+  position:relative;
+  z-index:3;
+  max-width:680px;
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  border:1px solid rgba(118,185,245,.25);
+  background:rgba(118,185,245,.07);
+  color:#b8dcff;
+  padding:10px 14px;
+  border-radius:30px;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:700;
+}
+
+.eyebrow i{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#81c3ff;
+  box-shadow:0 0 12px #81c3ff;
+}
+
+.hero h1{
+  font:800 clamp(42px,7vw,78px)/1.08 Manrope,sans-serif;
+  letter-spacing:-3.7px;
+  margin-top:30px;
+}
+
+.hero h1 span{
+  background:linear-gradient(100deg,#e4f3ff,#71b8f5 75%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero-description{
+  max-width:540px;
+  color:#a1b1c4;
+  font-size:15px;
+  line-height:1.9;
+  margin-top:25px;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+  margin-top:32px;
+}
+
+.hero-note{
+  margin-top:32px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#8095ab;
+  font-size:11px;
+}
+
+.hero-note span{
+  width:24px;
+  height:1px;
+  background:#609fd9;
+}
+
+/* ELEMENTO VISUAL HERO */
+
+.hero-art{
+  position:absolute;
+  right:-20px;
+  top:50%;
+  transform:translateY(-48%);
+  width:410px;
+  height:410px;
+  display:grid;
+  place-items:center;
+  opacity:.95;
+}
+
+.orbit{
+  position:absolute;
+  width:340px;
+  height:340px;
+  border:1px solid rgba(111,176,232,.15);
+  border-radius:50%;
+  animation:rotate 32s linear infinite;
+}
+
+.orbit:before{
+  content:"";
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:#9dd1ff;
+  box-shadow:0 0 20px #75b9f5;
+  border-radius:50%;
+  top:36px;
+  left:55px;
+}
+
+.orbit.two{
+  width:260px;
+  height:260px;
+  border-style:dashed;
+  opacity:.7;
+  animation-direction:reverse;
+}
+
+.core{
+  width:178px;
+  height:178px;
+  border-radius:44px;
+  display:grid;
+  place-items:center;
+  font:800 112px Manrope,sans-serif;
+  color:#c5e4ff;
+  background:linear-gradient(145deg,#254c72,#102239 75%);
+  border:1px solid rgba(151,207,255,.4);
+  box-shadow:
+    0 0 80px rgba(64,145,210,.22),
+    inset 0 1px rgba(255,255,255,.2);
+  transform:rotate(-8deg);
+  text-shadow:0 0 30px rgba(120,190,245,.4);
+}
+
+.floating-label{
+  position:absolute;
+  padding:12px 15px;
+  background:rgba(16,34,54,.9);
+  backdrop-filter:blur(12px);
+  border:1px solid var(--border);
+  border-radius:11px;
+  font-size:10px;
+  color:#c1d8ef;
+  letter-spacing:1px;
+}
+
+.label-one{top:67px;right:0}
+.label-two{bottom:63px;left:0}
+
+@keyframes rotate{
+  from{transform:rotate(0)}
+  to{transform:rotate(360deg)}
+}
+
+/* FAIXA */
+
+.trust-line{
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:rgba(255,255,255,.014);
+}
+
+.trust-inner{
+  min-height:84px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.trust-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#b2c1d1;
+  font-size:11px;
+}
+
+.trust-item b{
+  color:#8dc7fa;
+  font-size:17px;
+}
+
+/* SEÇÕES */
+
+.section{padding:110px 0}
+
+.section-label{
+  color:var(--blue);
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:700;
+}
+
+.section-title{
+  font:800 clamp(30px,5vw,47px)/1.2 Manrope,sans-serif;
+  letter-spacing:-1.8px;
+  margin-top:17px;
+}
+
+.section-description{
+  color:var(--muted);
+  max-width:570px;
+  line-height:1.8;
+  font-size:14px;
+  margin-top:15px;
+}
+
+/* PRODUTOS */
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:17px;
+  margin-top:44px;
+}
+
+.product{
+  min-height:340px;
+  padding:29px;
+  border:1px solid var(--border);
+  border-radius:17px;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg,#13263b,#0d1928);
+  transition:.3s;
+}
+
+.product:hover{
+  transform:translateY(-6px);
+  border-color:rgba(118,185,245,.4);
+  box-shadow:0 20px 55px rgba(0,0,0,.2);
+}
+
+.product:after{
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  background:#2b80bf;
+  filter:blur(100px);
+  opacity:.12;
+  top:-80px;
+  right:-80px;
+}
+
+.product-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:relative;
+  z-index:1;
+}
+
+.product-number{
+  color:#6385a8;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.product-icon{
+  width:45px;
+  height:45px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  background:rgba(118,185,245,.1);
+  border:1px solid rgba(118,185,245,.18);
+  color:#a9d7ff;
+  font-size:21px;
+}
+
+.product h3{
+  font:700 23px Manrope,sans-serif;
+  margin-top:35px;
+  position:relative;
+  z-index:1;
+}
+
+.product p{
+  font-size:13px;
+  line-height:1.85;
+  color:var(--muted);
+  margin-top:13px;
+  max-width:420px;
+  position:relative;
+  z-index:1;
+}
+
+.product-link{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  color:#9bcefa;
+  font-size:12px;
+  font-weight:700;
+  margin-top:25px;
+  position:relative;
+  z-index:1;
+}
+
+/* DESTAQUE NFC */
+
+.nfc-section{
+  background:linear-gradient(180deg,transparent,rgba(23,56,86,.22),transparent);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.nfc-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
+}
+
+.plate-scene{
+  min-height:370px;
+  display:grid;
+  place-items:center;
+  border-radius:23px;
+  border:1px solid var(--border);
+  background:
+    radial-gradient(ellipse at 50% 50%,rgba(67,142,204,.22),transparent 60%),
+    #0e1b2b;
+  position:relative;
+  overflow:hidden;
+}
+
+.plate{
+  width:215px;
+  height:255px;
+  border-radius:19px;
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:center;
+  background:linear-gradient(145deg,#23486b,#132b45 65%,#0d2034);
+  border:1px solid rgba(176,215,250,.5);
+  box-shadow:0 28px 70px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.17);
+  transform:rotate(-5deg);
+  z-index:2;
+}
+
+.plate-logo{
+  font:800 47px Manrope,sans-serif;
+  color:#b8dcfb;
+}
+
+.plate-line{
+  width:55px;
+  height:1px;
+  background:rgba(183,218,249,.5);
+}
+
+.plate-text{
+  font:700 12px Manrope,sans-serif;
+  letter-spacing:1.2px;
+  text-align:center;
+  color:#e1effb;
+}
+
+.plate-sub{
+  font-size:8px;
+  color:#a7c5e2;
+  letter-spacing:2px;
+}
+
+.plate-nfc{
+  font-size:30px;
+  color:#a8d5fa;
+  opacity:.9;
+}
+
+.scene-ring{
+  position:absolute;
+  width:300px;
+  height:300px;
+  border:1px solid rgba(125,189,242,.15);
+  border-radius:50%;
+}
+
+.nfc-copy h2{
+  font:800 clamp(29px,4vw,42px)/1.2 Manrope,sans-serif;
+  letter-spacing:-1.3px;
+  margin-top:18px;
+}
+
+.nfc-copy>p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+  margin-top:17px;
+}
+
+.features{
+  display:grid;
+  gap:16px;
+  margin:27px 0 30px;
+}
+
+.feature{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  font-size:13px;
+  line-height:1.6;
+  color:#c2d0df;
+}
+
+.check{
+  width:22px;
+  height:22px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  color:#a8d7ff;
+  border:1px solid rgba(118,185,245,.3);
+  border-radius:50%;
+  font-size:11px;
+}
+
+/* MINI SITE */
+
+.mini-section{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
+}
+
+.phone-area{
+  min-height:480px;
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+
+.phone{
+  width:245px;
+  height:455px;
+  border:6px solid #30455b;
+  border-radius:34px;
+  background:#f3f7fc;
+  padding:10px;
+  box-shadow:0 30px 80px rgba(0,0,0,.4);
+  transform:rotate(3deg);
+}
+
+.phone-screen{
+  height:100%;
+  border-radius:24px;
+  background:linear-gradient(180deg,#e9f2fa,#fff);
+  color:#102238;
+  padding:26px 15px;
+  text-align:center;
+  overflow:hidden;
+}
+
+.phone-avatar{
+  width:53px;
+  height:53px;
+  border-radius:16px;
+  display:grid;
+  place-items:center;
+  margin:10px auto 13px;
+  color:white;
+  font:800 27px Manrope,sans-serif;
+  background:linear-gradient(145deg,#315d83,#152b43);
+}
+
+.phone-screen h4{
+  font:800 16px Manrope,sans-serif;
+}
+
+.phone-screen>p{
+  font-size:9px;
+  color:#718397;
+  margin-top:6px;
+}
+
+.phone-buttons{
+  display:grid;
+  gap:9px;
+  margin-top:25px;
+}
+
+.phone-buttons div{
+  border:1px solid #dce6f0;
+  background:white;
+  padding:12px 8px;
+  border-radius:9px;
+  color:#20374f;
+  font-size:10px;
+  font-weight:700;
+  box-shadow:0 3px 10px rgba(0,0,0,.035);
+}
+
+.mini-copy h2{
+  font:800 clamp(29px,4vw,42px)/1.2 Manrope,sans-serif;
+  letter-spacing:-1.4px;
+  margin-top:18px;
+}
+
+.mini-copy>p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+  margin-top:17px;
+}
+
+/* COMO FUNCIONA */
+
+.process{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+  margin-top:44px;
+}
+
+.process-card{
+  border-top:1px solid rgba(118,185,245,.4);
+  padding:24px 18px 15px 0;
+}
+
+.process-card span{
+  color:var(--blue);
+  font:700 12px Manrope,sans-serif;
+  letter-spacing:2px;
+}
+
+.process-card h3{
+  font:700 18px Manrope,sans-serif;
+  margin-top:18px;
+}
+
+.process-card p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+  margin-top:12px;
+}
+
+/* CTA */
+
+.cta{
+  position:relative;
+  text-align:center;
+  padding:75px 25px;
+  overflow:hidden;
+  border-radius:23px;
+  border:1px solid rgba(118,185,245,.25);
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(67,137,197,.25),transparent 65%),
+    linear-gradient(145deg,#132941,#0e1a2a);
+}
+
+.cta h2{
+  font:800 clamp(29px,5vw,47px)/1.2 Manrope,sans-serif;
+  letter-spacing:-1.5px;
+  margin-top:17px;
+}
+
+.cta p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+  max-width:500px;
+  margin:15px auto 27px;
+}
+
+.cta .btn{position:relative;z-index:2}
+
+/* RODAPÉ */
+
+footer{
+  padding:38px 0 30px;
+  margin-top:85px;
+  border-top:1px solid var(--border);
+}
+
+.footer-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.footer-description{
+  color:#7f93a9;
+  font-size:12px;
+  line-height:1.8;
+  margin-top:12px;
+  max-width:290px;
+}
+
+.footer-social{
+  display:flex;
+  gap:22px;
+  color:#a5b8cc;
+  font-size:12px;
+}
+
+.footer-bottom{
+  border-top:1px solid var(--border);
+  padding-top:20px;
+  margin-top:30px;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  color:#647c95;
+  font-size:10px;
+}
+
+/* BOTÃO FLUTUANTE */
+
+.whatsapp-float{
+  position:fixed;
+  z-index:60;
+  right:22px;
+  bottom:22px;
+  width:57px;
+  height:57px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#a6d9ff;
+  color:#092039;
+  box-shadow:0 8px 30px rgba(0,0,0,.35);
+  font-size:23px;
+  transition:.25s;
+}
+
+.whatsapp-float:hover{transform:scale(1.08)}
+
+/* ANIMAÇÕES */
+
+.reveal{
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:850px){
+  .hero-art{opacity:.23;right:-170px}
+  .hero-content{max-width:650px}
+  .nfc-layout,.mini-section{gap:35px}
+  .nav-links{gap:15px}
+}
+
+@media(max-width:650px){
+  .container{width:calc(100% - 36px)}
+  .nav{min-height:68px}
+  .nav-links{display:none}
+  .nav-cta{padding:10px 12px;font-size:10px}
+  .logo-name{font-size:18px}
+  .hero{min-height:590px;padding:75px 0 65px}
+  .hero h1{font-size:46px;letter-spacing:-2.5px}
+  .hero-description{font-size:14px}
+  .hero-art{right:-200px;top:48%;opacity:.15}
+  .hero-buttons{display:grid;grid-template-columns:1fr}
+  .hero-buttons .btn{width:100%}
+  .trust-inner{padding:22px 0;display:grid;grid-template-columns:1fr 1fr}
+  .trust-item{font-size:10px}
+  .section{padding:75px 0}
+  .products{grid-template-columns:1fr}
+  .product{min-height:270px;padding:24px}
+  .nfc-layout,.mini-section{grid-template-columns:1fr;gap:30px}
+  .plate-scene{min-height:330px;order:1}
+  .nfc-copy{order:2}
+  .mini-copy{order:1}
+  .phone-area{order:2;min-height:460px}
+  .process{grid-template-columns:1fr;gap:23px}
+  .process-card{padding-top:18px}
+  .cta{padding:52px 20px}
+  .cta .btn{width:100%}
+  .footer-top{flex-direction:column;align-items:flex-start}
+  .footer-social{margin-top:8px}
+  .footer-bottom{flex-direction:column}
+  .whatsapp-float{width:53px;height:53px;right:15px;bottom:15px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
+  }
+  .reveal{opacity:1;transform:none}
+}
+</style>
 </head>
 
 <body>
-  <main class="container">
 
-    <header>
-      <div class="logo">P</div>
-      <div class="brand">PYLAR</div>
-      <div class="tagline">SIMPLIFICANDO NEGÓCIOS</div>
-    </header>
+<div class="background-glow"></div>
 
-    <section class="intro">
-      <h1>Sua empresa mais conectada.</h1>
-      <p>
-        Tecnologia simples e inteligente para aproximar
-        empresas de seus clientes e fortalecer sua presença digital.
+<header class="header">
+  <div class="container nav">
+    <a href="#" class="logo">
+      <div class="logo-symbol">P</div>
+      <span class="logo-name">PYLAR</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="#solucoes">Soluções</a>
+      <a href="#nfc">Tecnologia NFC</a>
+      <a href="#mini-paginas">Mini páginas</a>
+    </div>
+
+    <a class="nav-cta" href="https://w.app/pylar" target="_blank" rel="noopener noreferrer">
+      Fale conosco ↗
+    </a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="container">
+    <div class="hero-content reveal">
+      <div class="eyebrow"><i></i> TECNOLOGIA QUE APROXIMA</div>
+
+      <h1>
+        Simplificar é o começo.
+        <span>Conectar é o futuro.</span>
+      </h1>
+
+      <p class="hero-description">
+        Criamos soluções digitais que transformam a maneira
+        como empresas se conectam com seus clientes.
+        Mais praticidade, mais acessibilidade e experiências melhores.
       </p>
-    </section>
 
-    <section>
-      <div class="section-label">NOSSAS SOLUÇÕES</div>
-
-      <div class="services">
-        <article class="service">
-          <h2>Plaquinhas NFC</h2>
-          <p>
-            Facilite avaliações no Google, acesso às redes sociais
-            e conexões com apenas uma aproximação.
-          </p>
-        </article>
-
-        <article class="service">
-          <h2>Mini páginas digitais</h2>
-          <p>
-            Reúna localização, WhatsApp, Instagram, avaliações,
-            Wi-Fi e Pix em um só lugar.
-          </p>
-        </article>
-
-        <article class="service">
-          <h2>Soluções personalizadas</h2>
-          <p>
-            Recursos digitais desenvolvidos para tornar
-            a experiência dos seus clientes mais prática.
-          </p>
-        </article>
+      <div class="hero-buttons">
+        <a class="btn btn-main" href="https://w.app/pylar" target="_blank" rel="noopener noreferrer">
+          Quero conhecer as soluções <span>↗</span>
+        </a>
+        <a class="btn btn-secondary" href="#solucoes">
+          Explorar a PYLAR ↓
+        </a>
       </div>
-    </section>
 
-    <section class="links">
-      <a class="button primary"
-         href="https://w.app/pylar"
-         target="_blank"
-         rel="noopener noreferrer">
-        Falar com a PYLAR ↗
+      <div class="hero-note">
+        <span></span>
+        SOLUÇÕES INTELIGENTES PARA NEGÓCIOS REAIS
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="orbit"></div>
+      <div class="orbit two"></div>
+      <div class="core">P</div>
+      <div class="floating-label label-one">NFC · CONNECT</div>
+      <div class="floating-label label-two">DIGITAL EXPERIENCE</div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-line">
+  <div class="container trust-inner">
+    <div class="trust-item"><b>✳</b> Tecnologia acessível</div>
+    <div class="trust-item"><b>⌁</b> Conexões inteligentes</div>
+    <div class="trust-item"><b>↗</b> Experiência simplificada</div>
+    <div class="trust-item"><b>◎</b> Personalização</div>
+  </div>
+</div>
+
+<section class="section" id="solucoes">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">O UNIVERSO PYLAR</div>
+      <h2 class="section-title">Tecnologia com propósito.<br><span class="blue">Soluções que fazem sentido.</span></h2>
+      <p class="section-description">
+        Desenvolvemos ferramentas que tornam a conexão entre
+        sua empresa e seus clientes mais simples e eficiente.
+      </p>
+    </div>
+
+    <div class="products">
+      <article class="product reveal">
+        <div class="product-top">
+          <span class="product-number">01 / NFC</span>
+          <div class="product-icon">⌁</div>
+        </div>
+        <h3>Plaquinhas inteligentes</h3>
+        <p>
+          Facilite o acesso às avaliações do Google e às redes sociais.
+          Aproximou, acessou. E com QR Code para ampliar a compatibilidade.
+        </p>
+        <a href="https://w.app/pylar" target="_blank" rel="noopener noreferrer" class="product-link">
+          Solicitar minha plaquinha ↗
+        </a>
+      </article>
+
+      <article class="product reveal">
+        <div class="product-top">
+          <span class="product-number">02 / DIGITAL</span>
+          <div class="product-icon">▣</div>
+        </div>
+        <h3>Mini páginas digitais</h3>
+        <p>
+          Sua empresa em um só lugar. Reúna Instagram, WhatsApp,
+          localização, avaliações, Wi-Fi e Pix em uma página personalizada.
+        </p>
+        <a href="https://w.app/pylar" target="_blank" rel="noopener noreferrer" class="product-link">
+          Criar minha página ↗
+        </a>
+      </article>
+
+      <article class="product reveal">
+        <div class="product-top">
+          <span class="product-number">03 / REPUTAÇÃO</span>
+          <div class="product-icon">◎</div>
+        </div>
+        <h3>Mais facilidade para avaliar</h3>
+        <p>
+          Reduza o caminho até a avaliação do seu estabelecimento
+          no Google e torne a experiência do cliente mais prática.
+        </p>
+        <a href="https://w.app/pylar" target="_blank" rel="noopener noreferrer" class="product-link">
+          Conhecer a solução ↗
+        </a>
+      </article>
+
+      <article class="product reveal">
+        <div class="product-top">
+          <span class="product-number">04 / PERSONALIZAÇÃO</span>
+          <div class="product-icon">✳</div>
+        </div>
+        <h3>Identidade personalizada</h3>
+        <p>
+          Soluções desenvolvidas com a identidade visual do seu negócio,
+          pensadas para combinar com o ambiente e a experiência da marca.
+        </p>
+        <a href="https://w.app/pylar" target="_blank" rel="noopener noreferrer" class="product-link">
+          Personalizar meu projeto ↗
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section nfc-section" id="nfc">
+  <div class="container nfc-layout">
+    <div class="plate-scene reveal">
+      <div class="scene-ring"></div>
+      <div class="plate">
+        <div class="plate-logo">P</div>
+        <div class="plate-line"></div>
+        <div class="plate-text">SUA MARCA.<br>SUA CONEXÃO.</div>
+        <div class="plate-nfc">⌁</div>
+        <div class="plate-sub">NFC TECHNOLOGY</div>
+      </div>
+    </div>
+
+    <div class="nfc-copy reveal">
+      <div class="section-label">TECNOLOGIA NFC</div>
+      <h2>Um simples toque pode aproximar sua empresa de muito mais.</h2>
+      <p>
+        As plaquinhas NFC facilitam o acesso às informações
+        e plataformas do seu negócio. O cliente aproxima o celular
+        compatível e encontra o destino configurado.
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          <span class="check">✓</span>
+          <span>Acesso rápido às avaliações no Google.</span>
+        </div>
+        <div class="feature">
+          <span class="check">✓</span>
+          <span>Conexão direta com suas redes sociais.</span>
+        </div>
+        <div class="feature">
+          <span class="check">✓</span>
+          <span>QR Code para celulares sem NFC compatível.</span>
+        </div>
+        <div class="feature">
+          <span class="check">✓</span>
+          <span>Personalização de acordo com sua empresa.</span>
+        </div>
+      </div>
+
+      <a class="btn btn-main" href="https://w.app/pylar" target="_blank" rel="noopener noreferrer">
+        Quero uma plaquinha ↗
       </a>
+    </div>
+  </div>
+</section>
 
-      <a class="button secondary"
-         href="https://www.instagram.com/pylar.br/"
-         target="_blank"
-         rel="noopener noreferrer">
-        Conhecer nosso Instagram ↗
+<section class="section" id="mini-paginas">
+  <div class="container mini-section">
+    <div class="mini-copy reveal">
+      <div class="section-label">MINI PÁGINAS DIGITAIS</div>
+      <h2>Todos os caminhos da sua empresa em um só lugar.</h2>
+      <p>
+        Uma página digital personalizada para reunir os principais
+        acessos do seu estabelecimento. Organizada, prática e com
+        a identidade visual da sua marca.
+      </p>
+
+      <div class="features">
+        <div class="feature"><span class="check">✓</span><span>Instagram e WhatsApp.</span></div>
+        <div class="feature"><span class="check">✓</span><span>Localização e avaliações Google.</span></div>
+        <div class="feature"><span class="check">✓</span><span>Wi-Fi e chave Pix.</span></div>
+        <div class="feature"><span class="check">✓</span><span>Links e informações personalizadas.</span></div>
+      </div>
+
+      <a class="btn btn-main" href="https://w.app/pylar" target="_blank" rel="noopener noreferrer">
+        Quero minha página ↗
       </a>
-    </section>
+    </div>
 
-    <footer>
-      <strong>PYLAR</strong> · SIMPLIFICANDO NEGÓCIOS
-    </footer>
+    <div class="phone-area reveal">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-avatar">P</div>
+          <h4>Sua Empresa</h4>
+          <p>Tudo o que você precisa, em um só lugar.</p>
 
-  </main>
+          <div class="phone-buttons">
+            <div>⌖ &nbsp; Nossa localização</div>
+            <div>★ &nbsp; Avalie no Google</div>
+            <div>◎ &nbsp; Instagram</div>
+            <div>◉ &nbsp; Fale pelo WhatsApp</div>
+            <div>⌁ &nbsp; Conectar ao Wi-Fi</div>
+            <div>R$ &nbsp; Faça seu Pix</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">DO PRIMEIRO CONTATO À CONEXÃO</div>
+      <h2 class="section-title">Simples para você.<br><span class="blue">Prático para seu cliente.</span></h2>
+      <p class="section-description">
+        Cuidamos da configuração para que sua empresa
+        aproveite a tecnologia sem complicação.
+      </p>
+    </div>
+
+    <div class="process">
+      <article class="process-card reveal">
+        <span>01 / CONVERSA</span>
+        <h3>Você escolhe</h3>
+        <p>
+          Conte o que sua empresa precisa e conheça
+          as soluções disponíveis.
+        </p>
+      </article>
+
+      <article class="process-card reveal">
+        <span>02 / PERSONALIZAÇÃO</span>
+        <h3>Nós configuramos</h3>
+        <p>
+          Preparamos os links, acessos e a identidade
+          da solução escolhida.
+        </p>
+      </article>
+
+      <article class="process-card reveal">
+        <span>03 / ENTREGA</span>
+        <h3>Pronto para conectar</h3>
+        <p>
+          Sua solução fica preparada para facilitar
+          a experiência dos seus clientes.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="cta reveal">
+    <div class="section-label">SUA EMPRESA PODE IR ALÉM</div>
+    <h2>Vamos simplificar<br><span class="blue">seu próximo passo?</span></h2>
+    <p>
+      Fale diretamente com a PYLAR, apresente sua necessidade
+      e descubra qual solução combina com seu negócio.
+    </p>
+    <a class="btn btn-main" href="https://w.app/pylar" target="_blank" rel="noopener noreferrer">
+      Solicitar atendimento pelo WhatsApp ↗
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <a href="#" class="logo">
+          <div class="logo-symbol">P</div>
+          <span class="logo-name">PYLAR</span>
+        </a>
+        <p class="footer-description">
+          Tecnologia e soluções digitais para simplificar
+          a conexão entre empresas e pessoas.
+        </p>
+      </div>
+
+      <div class="footer-social">
+        <a href="https://www.instagram.com/pylar.br/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <a href="https://w.app/pylar" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 PYLAR. Todos os direitos reservados.</span>
+      <span>SIMPLIFICANDO NEGÓCIOS.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="whatsapp-float"
+   href="https://w.app/pylar"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Fale com a PYLAR pelo WhatsApp">↗</a>
+
+<script>
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+  observer.observe(el);
+});
+</script>
+
 </body>
 </html>
